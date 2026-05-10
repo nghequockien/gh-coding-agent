@@ -1,0 +1,11 @@
+# azure.yaml
+# azd service map — ties this project to Foundry Agent Service.
+# Reference: https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/
+
+name: agile-workitem-agent
+
+services:
+  agile-workitem-agent:
+    project: ./src          # directory containing main.py + Dockerfile
+    language: python
+    host: ai.agent          # tells azd this is a Foundry Hosted Agent

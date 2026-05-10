@@ -1,0 +1,39 @@
+# agent.yaml
+# Foundry Hosted Agent manifest — used by: azd ai agent init -m agent.yaml
+# This file describes the agent to the azd tooling so it can scaffold infra
+# and deploy to Foundry Agent Service.
+#
+# Reference:
+#   https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/deploy-hosted-agent
+
+name: agile-workitem-agent
+description: >
+  Personal AI Agent that creates Epics, Features, User Stories, and Tasks
+  via natural language. Powered by GitHub Copilot SDK + Microsoft Agent Framework.
+
+language: python
+
+# Protocol: "responses" = OpenAI-compatible /responses endpoint (recommended)
+# Foundry manages conversation history, streaming, and session lifecycle.
+protocols:
+  - responses
+
+# Container compute allocation (0.25–2 vCPU / 0.5–4 GiB)
+resources:
+  cpu: "1"
+  memory: "2Gi"
+
+# Environment variables injected by the Foundry runtime at startup.
+# Values prefixed with "secret:" are resolved from Azure Key Vault.
+environment:
+  GITHUB_CLIENT_ID:        { secret: github-client-id }
+  GITHUB_CLIENT_SECRET:    { secret: github-client-secret }
+  GITHUB_OAUTH_CALLBACK_URL: "https://your-agent-endpoint/auth/callback"
+  REQUIRED_GITHUB_ORG:     "your-enterprise-org"    # leave blank to allow any
+  SESSION_SECRET:          { secret: session-secret }
+  LOG_LEVEL:               "INFO"
+
+# Model used by the agent (injected automatically by Foundry at runtime)
+# FOUNDRY_PROJECT_ENDPOINT and AZURE_AI_MODEL_DEPLOYMENT_NAME are always injected.
+model:
+  deployment: gpt-4o

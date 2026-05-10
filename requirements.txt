@@ -1,0 +1,16 @@
+# Foundry Hosted Agent protocol adapter
+agent-framework
+agent-framework-foundry-hosting
+
+# Azure identity (DefaultAzureCredential for managed identity in Foundry)
+azure-identity
+
+# GitHub Copilot SDK (Python)
+# Bundles the Copilot CLI automatically — no separate install needed
+copilot-sdk
+
+# HTTP client for GitHub OAuth token exchange
+httpx
+
+# Session / state storage (in-memory for local dev; swap for Redis in prod)
+# redis[hiredis]>=5.0   # uncomment for production persistent sessions
